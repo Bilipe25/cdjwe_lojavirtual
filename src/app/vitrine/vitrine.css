@@ -1,0 +1,67 @@
+/* Identidade da vitrine publica. As cores saem da logo e valem so dentro de .vitrine. */
+.vitrine {
+  --background: #ffffff;
+  --foreground: #16283a;
+  --card: #ffffff;
+  --card-foreground: #16283a;
+  --primary: #203950;
+  --primary-foreground: #ffffff;
+  --secondary: #edf1f4;
+  --secondary-foreground: #203950;
+  --muted: #edf1f4;
+  --muted-foreground: #556575;
+  --border: #d7dfe5;
+  --input: #c5d0d8;
+  --ring: #203950;
+  --vitrine-orange: #f27535;
+  color-scheme: light;
+}
+
+.vitrine,
+.vitrine :is(h1, h2, h3) {
+  font-family: var(--font-vitrine), system-ui, sans-serif;
+}
+
+/* Letras largas, como a logo e como os sofas. */
+.vitrine .vitrine-wide {
+  font-stretch: 122%;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.vitrine :is(a, button, input, select):focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.vitrine .on-navy :is(a, button):focus-visible {
+  outline-color: #ffffff;
+}
+
+body:has(.vitrine) {
+  background: #ffffff;
+}
+
+.vitrine-reveal {
+  animation: vitrine-reveal 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes vitrine-reveal {
+  from {
+    opacity: 0;
+    scale: 0.94;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vitrine *,
+  .vitrine-reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Ao trocar de pagina, o Next rola ate o conteudo; desconta o cabecalho fixo. */
+.vitrine main > * {
+  scroll-margin-top: 4rem;
+}

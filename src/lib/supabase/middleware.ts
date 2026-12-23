@@ -3,6 +3,11 @@ import { NextResponse, type NextRequest } from 'next/server'
 import { getDefaultRouteByRole, requiresBlockedRedirect, requiresPendingRedirect } from '@/lib/auth/role-routing'
 
 export async function updateSession(request: NextRequest) {
+    // Catalogo publico: aberto a qualquer visitante, sem sessao nem redirecionamento.
+    if (request.nextUrl.pathname === '/vitrine' || request.nextUrl.pathname.startsWith('/vitrine/')) {
+        return NextResponse.next({ request })
+    }
+
     let supabaseResponse = NextResponse.next({
         request,
     })

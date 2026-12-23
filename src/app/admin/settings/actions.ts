@@ -176,6 +176,35 @@ export async function saveSettingsAction(input: SaveSettingsInput): Promise<{ er
     return { error: null }
 }
 
+export async function setPublicCatalogEnabledAction(enabled: boolean): Promise<{ error: string | null }> {
+    const current = await getOrCreateSettingsRow()
+    if (current.error || !current.data) {
+        return { error: current.error || 'Configuracoes nao encontradas.' }
+    }
+
+    const supabase = await createClient()
+    const { data, error } = await supabase
+        .from('system_settings')
+        .update({ public_catalog_enabled: enabled === true })
+        .eq('id', current.data.id)
+        .select('id')
+
+    if (error) {
+        console.error('Update public catalog error:', error)
+        if (error.code === '42703' || error.code === 'PGRST204') {
+            return { error: 'Aplique a migration 126_public_catalog_toggle.sql para usar o catalogo publico.' }
+        }
+        return { error: mapSettingsDbError(error) }
+    }
+
+    // A RLS nao gera erro para quem nao e admin: apenas nao altera nenhuma linha.
+    if (!data || data.length === 0) {
+        return { error: 'Sem permissao para alterar configuracoes. Verifique se sua conta e admin.' }
+    }
+
+    return { error: null }
+}
+
 export async function uploadLogoAction(formData: FormData): Promise<{ url: string | null; error: string | null }> {
     const file = formData.get('file') as File | null
     if (!file) return { url: null, error: 'Nenhum arquivo enviado.' }
