@@ -1068,6 +1068,7 @@ export interface SystemSettings {
   min_order_amount: number
   default_delivery_days: number
   show_prices_to_unapproved: boolean
+  public_catalog_enabled?: boolean
   whatsapp: string | null
   instagram: string | null
   facebook: string | null
